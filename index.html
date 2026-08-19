@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Convite 50 Anos</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Georgia, serif;
+  background:#ffffff;
+  color:#a76f22;
+  overflow-x:hidden;
+}
+
+/* TELA DO ENVELOPE */
+
+#abertura{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(145deg,#86a9bf,#b9cfdb);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+  transition:1s;
+}
+
+.toque{
+  color:white;
+  font-size:18px;
+  letter-spacing:3px;
+  margin-bottom:50px;
+}
+
+/* ENVELOPE */
+
+.envelope{
+  position:relative;
+  width:320px;
+  height:210px;
+  cursor:pointer;
+  perspective:1000px;
+}
+
+/* FUNDO */
+
+.fundo{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#d8ae67;
+  border-radius:8px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+/* CARTA */
+
+.carta{
+  position:absolute;
+  width:280px;
+  height:180px;
+  background:#fffdf8;
+
+  left:20px;
+  bottom:10px;
+
+  border:3px solid #d4a753;
+  border-radius:8px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  z-index:2;
+
+  transition:1.5s;
+}
+
+.carta h2{
+  color:#c08a35;
+  font-size:30px;
+}
+
+.carta h1{
+  color:#668eaa;
+  font-size:55px;
+}
+
+.carta p{
+  color:#c08a35;
+  font-size:20px;
+}
+
+/* PARTE DA FRENTE */
+
+.frente{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#e0bd7d;
+
+  clip-path:
+  polygon(
+    0 40%,
+    50% 75%,
+    100% 40%,
+    100% 100%,
+    0 100%
+  );
+
+  z-index:4;
+}
+
+/* ABA */
+
+.aba{
+  position:absolute;
+
+  width:100%;
+  height:120px;
+
+  background:#c99643;
+
+  clip-path:
+  polygon(
+    0 0,
+    100% 0,
+    50% 100%
+  );
+
+  transform-origin:top;
+
+  transition:1s;
+
+  z-index:5;
+}
+
+/* ABERTO */
+
+.envelope.aberto .aba{
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.envelope.aberto .carta{
+  transform:translateY(-180px);
+  height:260px;
+  z-index:6;
+}
+
+/* CONVITE */
+
+#convite{
+  min-height:100vh;
+  padding:40px 20px;
+  text-align:center;
+  display:none;
+
+  background:
+  linear-gradient(
+    135deg,
+    #dbe7ee 0%,
+    white 20%,
+    white 80%,
+    #dbe7ee 100%
+  );
+}
+
+.gratidao{
+  font-size:38px;
+  font-style:italic;
+  margin-bottom:15px;
+}
+
+.coroa{
+  font-size:70px;
+}
+
+.medalhao{
+  margin:10px auto 25px;
+
+  width:190px;
+  height:190px;
+
+  border-radius:50%;
+
+  background:#7fa4bb;
+
+  border:8px solid #d6ac62;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.medalhao strong{
+  color:#f0d17d;
+  font-size:80px;
+}
+
+.medalhao span{
+  color:#f5dc96;
+  font-size:32px;
+}
+
+.titulo{
+  font-size:45px;
+  font-style:italic;
+  color:#b57d2e;
+}
+
+.nome{
+  margin-top:25px;
+  font-size:35px;
+  color:#b57d2e;
+}
+
+.mensagem{
+  max-width:600px;
+  margin:25px auto;
+  color:#82663c;
+  font-size:18px;
+  line-height:1.7;
+}
+
+/* BOTÕES */
+
+.botoes{
+  margin-top:45px;
+
+  display:flex;
+  justify-content:center;
+
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.botao{
+  width:180px;
+  min-height:150px;
+
+  padding:20px;
+
+  background:white;
+
+  border:2px solid #dbbc83;
+  border-radius:18px;
+
+  text-decoration:none;
+
+  color:#a87128;
+
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+  transition:.3s;
+}
+
+.botao:hover{
+  transform:translateY(-7px);
+}
+
+.icone{
+  display:block;
+  font-size:45px;
+  margin-bottom:15px;
+}
+
+.botao strong{
+  display:block;
+  font-size:19px;
+}
+
+/* DADOS */
+
+.dados{
+  margin:45px auto 20px;
+  max-width:600px;
+
+  padding:25px;
+
+  background:white;
+
+  border-radius:20px;
+
+  border:1px solid #dfc490;
+}
+
+.dados p{
+  margin:10px;
+  font-size:18px;
+}
+
+/* FINAL */
+
+.final{
+  margin-top:40px;
+  font-size:34px;
+  font-style:italic;
+}
+
+/* CELULAR */
+
+@media(max-width:600px){
+
+  .envelope{
+    width:280px;
+    height:185px;
+  }
+
+  .carta{
+    width:244px;
+    left:18px;
+  }
+
+  .titulo{
+    font-size:37px;
+  }
+
+  .nome{
+    font-size:29px;
+  }
+
+  .botao{
+    width:90%;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ABERTURA -->
+
+<section id="abertura">
+
+  <div class="toque">
+    TOQUE NO ENVELOPE
+  </div>
+
+  <div class="envelope" id="envelope">
+
+    <div class="fundo"></div>
+
+    <div class="carta">
+
+      <h2>Você recebeu</h2>
+
+      <h1>50</h1>
+
+      <p>um convite especial</p>
+
+    </div>
+
+    <div class="frente"></div>
+
+    <div class="aba"></div>
+
+  </div>
+
+</section>
+
+
+<!-- CONVITE PRINCIPAL -->
+
+<main id="convite">
+
+  <div class="gratidao">
+    Gratidão
+  </div>
+
+  <div class="coroa">
+    👑
+  </div>
+
+  <div class="medalhao">
+
+    <strong>50</strong>
+
+    <span>anos</span>
+
+  </div>
+
+  <div class="titulo">
+    Convite Interativo
+  </div>
+
+  <div class="nome">
+    Erineia Lira da Silva
+  </div>
+
+  <div class="mensagem">
+
+    Com muita alegria e gratidão,
+    quero convidar você para celebrar
+    comigo este momento tão especial.
+
+    Sua presença tornará esta comemoração
+    ainda mais inesquecível.
+
+  </div>
+
+  <div class="dados">
+
+    <p>
+      📅 <strong>Data:</strong>
+      00 de mês de 2026
+    </p>
+
+    <p>
+      🕐 <strong>Horário:</strong>
+      19:00
+    </p>
+
+    <p>
+      📍 <strong>Local:</strong>
+      Nome do local
+    </p>
+
+  </div>
+
+  <div class="botoes">
+
+    <a
+      class="botao"
+      href="#"
+    >
+
+      <span class="icone">
+        🎁
+      </span>
+
+      <strong>
+        Lista de Presentes
+      </strong>
+
+    </a>
+
+
+    <a
+      class="botao"
+      href="#"
+    >
+
+      <span class="icone">
+        💌
+      </span>
+
+      <strong>
+        Confirmar Presença
+      </strong>
+
+    </a>
+
+
+    <a
+      class="botao"
+      href="#"
+    >
+
+      <span class="icone">
+        📍
+      </span>
+
+      <strong>
+        Endereço
+      </strong>
+
+    </a>
+
+  </div>
+
+  <div class="final">
+    Gratidão 💙
+  </div>
+
+</main>
+
+
+<script>
+
+const envelope =
+document.getElementById("envelope");
+
+const abertura =
+document.getElementById("abertura");
+
+const convite =
+document.getElementById("convite");
+
+let abriu = false;
+
+
+envelope.addEventListener(
+"click",
+function(){
+
+  if(abriu) return;
+
+  abriu = true;
+
+  envelope.classList.add("aberto");
+
+
+  setTimeout(function(){
+
+    abertura.style.opacity="0";
+
+  },1800);
+
+
+  setTimeout(function(){
+
+    abertura.style.display="none";
+
+    convite.style.display="block";
+
+  },2600);
+
+});
+
+</script>
+
+</body>
+</html>
